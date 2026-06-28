@@ -1,0 +1,181 @@
+{
+    "about": {
+        "name": "Kalaiselvi K",
+        "title": "Full-Stack Developer",
+        "bio": "A passionate full-stack developer with expertise in building modern web applications. I love turning ideas into reality through clean code and thoughtful design.",
+        "location": "Chennai, Tamil Nadu, India",
+        "email": "kalairamani2001@gmail.com",
+        "phone": "7010012660",
+        "experience": "2+",
+        "projectsCompleted": "10+"
+    },
+    "skills": [
+        {
+            "name": "React",
+            "icon": "⚛️",
+            "level": 90
+        },
+        {
+            "name": "Node.js",
+            "icon": "🟢",
+            "level": 85
+        },
+        {
+            "name": "MongoDB",
+            "icon": "🍃",
+            "level": 80
+        },
+        {
+            "name": "TypeScript",
+            "icon": "📘",
+            "level": 85
+        },
+        {
+            "name": "Tailwind CSS",
+            "icon": "🎨",
+            "level": 95
+        },
+        {
+            "name": "Express.js",
+            "icon": "🚂",
+            "level": 85
+        },
+        {
+            "name": "JavaScript",
+            "icon": "🟨",
+            "level": 95
+        },
+        {
+            "name": "Git",
+            "icon": "📦",
+            "level": 90
+        }
+    ],
+    "projects": [
+        {
+            "id": 1,
+            "title": "Smart Job Portal",
+            "description": "A job portal platform connecting recruiters and candidates with job listings, applications, and user management.",
+            "image": "/project-images/smart-job-portal.png",
+            "technologies": [
+                "React",
+                "Node.js",
+                "Express.js",
+                "MySQL"
+            ],
+            "mainTech": "React & MERN Stack: Leverages React for a dynamic frontend and Express/Node for a scalable backend with real-time job updates.",
+            "category": "fullstack",
+            "liveUrl": "https://smart-job-portal-iota.vercel.app/jobs",
+            "githubUrl": "https://github.com/Kalai-hub18/Smart-Job-Portal.git"
+        },
+        {
+            "id": 2,
+            "title": "Pastebin Lite",
+            "description": "A lightweight paste-sharing application with fast data storage using Redis and server-side rendering.",
+            "image": "/project-images/paste-bin-lite.png",
+            "technologies": [
+                "Next.js",
+                "Upstash Redis"
+            ],
+            "mainTech": "Next.js & Redis: Utilizes Next.js for server-side rendering and Upstash Redis for lightning-fast, persistent text snippet storage.",
+            "category": "fullstack",
+            "liveUrl": "https://pastebin-lite-beige-psi.vercel.app/",
+            "githubUrl": "#"
+        },
+        {
+            "id": 3,
+            "title": "React CRUD Application",
+            "description": "A CRUD application demonstrating create, read, update, and delete operations using React.",
+            "image": "/project-images/react-crud-application.png",
+            "technologies": [
+                "React",
+                "JavaScript"
+            ],
+            "mainTech": "React State Management: Demonstrates efficient handling of dynamic data through React Hooks and state transitions for seamless CRUD operations.",
+            "category": "backend",
+            "liveUrl": "https://react-crudoperations-practice.netlify.app/",
+            "githubUrl": "#"
+        },
+        {
+            "id": 4,
+            "title": "Notes App",
+            "description": "A simple notes application for creating, editing, and deleting notes using vanilla JavaScript.",
+            "image": "/project-images/notes-app.png",
+            "technologies": [
+                "HTML",
+                "CSS",
+                "JavaScript"
+            ],
+            "mainTech": "Vanilla JavaScript: Showcases core DOM manipulation and local storage integration for persistent data without external frameworks.",
+            "category": "frontend",
+            "liveUrl": "https://practicenoteapp.netlify.app/",
+            "githubUrl": "#"
+        },
+        {
+            "id": 5,
+            "title": "Weather App",
+            "description": "A weather forecasting application that fetches real-time weather data and displays it in a user-friendly interface.",
+            "image": "/project-images/weather-app.png",
+            "technologies": [
+                "React",
+                "API Integration"
+            ],
+            "mainTech": "REST API Integration: Processes live meteorological data from a third-party API to deliver accurate, responsive weather updates.",
+            "category": "frontend",
+            "liveUrl": "https://kalaiweatherforecastingwebsite.netlify.app/",
+            "githubUrl": "#"
+        },
+        {
+            "id": 6,
+            "title": "Appointment Tracker",
+            "description": "An appointment tracker application that allows you to track your appointments and reminders.",
+            "image": "/project-images/appointment-tracker.png",
+            "technologies": [
+                "HTML",
+                "CSS",
+                "JavaScript"
+            ],
+            "mainTech": "Frontend Interactivity: Utilizes CSS Grid and Flexbox for a clean layout, combined with JS for dynamic appointment scheduling.",
+            "category": "frontend",
+            "liveUrl": "https://appointments-tracker.netlify.app/",
+            "githubUrl": "https://github.com/Kalai-hub18/Appointment-Tracker.git"
+        },
+        {
+            "id": 7,
+            "title": "Smart Bookmark App",
+            "description": "A bookmark manager to save, organize, and search links with tags and quick access—built with the Next.js App Router and server-ready APIs.",
+            "image": "/project-images/smart-bookmarks.png",
+            "technologies": [
+                "Next.js",
+                "React",
+                "supabase"
+            ],
+            "mainTech": "Next.js & Supabase: Combines modern routing with a powerful backend-as-a-service for secure, real-time data persistence.",
+            "category": "fullstack",
+            "liveUrl": "https://smart-bookmarks-git-main-kalais-projects-a41967d6.vercel.app/",
+            "githubUrl": "https://github.com/Kalai-hub18/Smart-Bookmarks.git"
+        },
+        {
+            "id": 8,
+            "title": "Subscription Management Dashboard",
+            "description": "A full-featured subscription management system with user authentication, plan tracking, and analytics dashboard.",
+            "image": "/project-images/subscription.png",
+            "technologies": [
+                "MongoDB",
+                "Express.js",
+                "React",
+                "Node.js"
+            ],
+            "mainTech": "Full-Stack MERN: Implements complex business logic including role-based access control and usage-based analytics visualization.",
+            "category": "fullstack",
+            "liveUrl": "https://subscription-dashboard-task-hgqk.vercel.app/",
+            "githubUrl": "https://github.com/Kalai-hub18/subscription-management-dashboard.git"
+        }
+    ],
+    "social": {
+        "github": "https://github.com/kalairamani2001",
+        "linkedin": "https://linkedin.com/in/kalai118",
+        "twitter": "https://twitter.com",
+        "instagram": "https://instagram.com"
+    }
+}

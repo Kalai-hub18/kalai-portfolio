@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalaiselvi K — Full Stack Developer | MERN Stack</title>
+    <meta name="description" content="Kalaiselvi K — Full Stack Developer based in Chennai with 2+ years building MERN stack applications. 10+ projects shipped." />
+    <meta name="keywords" content="Full Stack Developer, React, Node.js, MERN, Chennai, Kalaiselvi" />
+    <meta name="author" content="Kalaiselvi K" />
+    <meta property="og:title" content="Kalaiselvi K — Full Stack Developer" />
+    <meta property="og:description" content="Full Stack Developer specializing in MERN stack. Building clean, scalable web applications from Chennai." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kalaiselvi K — Full Stack Developer" />
+    <meta name="twitter:description" content="Full Stack Developer specializing in MERN stack." />
+    <script>
+      // Initialize theme before React renders to prevent flash
+      (function() {
+        const root = document.documentElement;
+        const savedTheme = localStorage.getItem('theme');
+        let isDark = false;
+        
+        if (savedTheme === 'dark') {
+          root.classList.add('dark');
+          isDark = true;
+        } else if (savedTheme === 'light') {
+          root.classList.remove('dark');
+          isDark = false;
+        } else {
+          // Use system preference if no saved theme
+          const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (systemPrefersDark) {
+            root.classList.add('dark');
+            isDark = true;
+          }
+        }
+        
+        // Set CSS variables and color-scheme immediately
+        if (isDark) {
+          root.style.setProperty('--bg-primary', '#11111b');
+          root.style.setProperty('--text-primary', '#ffffff');
+          root.style.setProperty('color-scheme', 'dark');
+          root.style.backgroundColor = '#11111b';
+          document.body.style.backgroundColor = '#11111b';
+          document.body.style.color = '#ffffff';
+        } else {
+          root.style.setProperty('--bg-primary', '#f8f9fa');
+          root.style.setProperty('--text-primary', '#111827');
+          root.style.setProperty('color-scheme', 'light');
+          root.style.backgroundColor = '#f8f9fa';
+          document.body.style.backgroundColor = '#f8f9fa';
+          document.body.style.color = '#111827';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;" onfocus="this.style.cssText='position:fixed;top:1rem;left:1rem;z-index:9999;padding:0.5rem 1rem;background:#14b8a6;color:#fff;border-radius:0.5rem;font-weight:600;text-decoration:none;width:auto;height:auto;clip:auto;white-space:normal;'" onblur="this.style.cssText='position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;'">Skip to main content</a>
+    <!-- Netlify discovers forms from built HTML; keep field names in sync with Contact.jsx -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="name" />
+      <input name="email" />
+      <input name="subject" />
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

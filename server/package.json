@@ -1,0 +1,22 @@
+{
+    "name": "portfolio-server",
+    "version": "1.0.0",
+    "description": "Express backend for MERN portfolio",
+    "main": "server.js",
+    "type": "module",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node --watch server.js",
+        "seed": "node scripts/seedPortfolio.js"
+    },
+    "dependencies": {
+        "cors": "^2.8.6",
+        "dotenv": "^17.3.1",
+        "express": "^4.22.1",
+        "mongoose": "^9.3.1",
+        "nodemon": "^3.1.14"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC"
+}
