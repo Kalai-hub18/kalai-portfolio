@@ -83,8 +83,8 @@ const Hero = ({ setActiveTab }) => {
         <motion.a
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.97 }}
-          href="/kalaiselvi-fullstack.pdf"
-          download="Kalaiselvi_Resume.pdf"
+          href="/Kalaiselvi_Kamalakannan_FullStack_Developer.docx"
+          download="Kalaiselvi_Kamalakannan_FullStack_Developer.docx"
           className="px-8 py-3.5 rounded-full bg-teal-500 hover:bg-teal-600 text-white font-semibold flex items-center gap-2 shadow-lg shadow-teal-500/20 transition-colors"
         >
           <HiDownload className="text-lg" />

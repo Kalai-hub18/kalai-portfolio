@@ -4,16 +4,10 @@
         "title": "Full-Stack Developer",
         "bio": "A passionate full-stack developer with expertise in building modern web applications. I love turning ideas into reality through clean code and thoughtful design.",
         "location": "Chennai, Tamil Nadu, India",
-        "email": "kalairamani2001@gmail.com",
+        "email": "kalaiselvikamalakanan@gmail.com",
         "phone": "7010012660",
-        "experience": "1+",
-        "projectsCompleted": "10+",
-       
-        "social": {
-            "github": "https://github.com/kalairamani2001",
-            "linkedin": "https://linkedin.com/in/kalai118"
-          
-        }
+        "experience": "2+",
+        "projectsCompleted": "10+"
     },
     "skills": [
         {
@@ -51,16 +45,155 @@
             "icon": "🟨",
             "level": 95
         },
-    
         {
             "name": "Git",
             "icon": "📦",
             "level": 90
+        },
+        {
+            "name": "CI/CD",
+            "icon": "🔄",
+            "level": 75
+        },
+        {
+            "name": "Docker",
+            "icon": "🐳",
+            "level": 75
+        },
+        {
+            "name": "FastAPI",
+            "icon": "⚡",
+            "level": 85
+        },
+        {
+            "name": "PostgreSQL",
+            "icon": "🐘",
+            "level": 80
         }
-   
-     
     ],
     "projects": [
+        {
+            "id": 101,
+            "title": "HR BooX 365",
+            "description": "A multi-tenant HRMS SaaS platform covering the full employee lifecycle — geofenced attendance, Indian statutory payroll, approvals, assets and offboarding.",
+            "type": "professional",
+            "company": "DGi Worx",
+            "role": "Full-Stack Developer",
+            "features": [
+                "Geofenced attendance with photo capture and offline punch queueing",
+                "Indian statutory payroll — EPF, ESI and state-wise Professional Tax",
+                "Two-tier statutory rates cascading from platform to every tenant",
+                "Multi-level leave, permission and regularization approval workflows",
+                "Branded PDF payslip generation with bulk payroll runs",
+                "Realtime chat and Web Push notifications over WebSockets",
+                "Super-admin console with plan gating and org impersonation"
+            ],
+            "technologies": [
+                "React",
+                "TypeScript",
+                "FastAPI",
+                "MySQL",
+                "SQLAlchemy",
+                "Tailwind CSS",
+                "Docker",
+                "CI/CD"
+            ],
+            "mainTech": "A multi-tenant React/TypeScript PWA over a modular FastAPI monolith — 47 domain routers on a SQLAlchemy/Alembic MySQL schema — with JWT and granular RBAC, AES-256-GCM field-level encryption at rest, WebSocket realtime, and APScheduler background jobs.",
+            "category": "fullstack",
+            "liveUrl": "#",
+            "githubUrl": "#"
+        },
+        {
+            "id": 102,
+            "title": "IAM BooX 365",
+            "description": "The central identity provider and access-governance engine for the BooX-365 suite — one OIDC login across five apps, with a request-approve-provision-audit pipeline.",
+            "type": "professional",
+            "company": "DGi Worx",
+            "role": "Full-Stack Developer",
+            "features": [
+                "OAuth 2.0 / OIDC authorization server with PKCE and discovery",
+                "RS256 JWT issuance verified by sibling services over gRPC",
+                "TOTP multi-factor auth woven into the authorize flow",
+                "Multi-tenant RBAC with org, role and permission matrix",
+                "Nine pluggable provisioning connectors — LDAP, SCIM, GitHub, JDBC",
+                "Segregation-of-Duties policy engine with risk acceptance",
+                "Entitlement catalog with ordered approval chains and audit trail"
+            ],
+            "technologies": [
+                "FastAPI",
+                "PostgreSQL",
+                "gRPC",
+                "React",
+                "TypeScript",
+                "SQLAlchemy",
+                "OAuth 2.0",
+                "CI/CD"
+            ],
+            "mainTech": "A FastAPI/PostgreSQL identity microservice acting as the suite's central OAuth 2.0/OIDC authorization server — issuing RS256 JWTs consumed over gRPC by five sibling apps — layered with a SailPoint-style governance engine and AES-256-GCM encrypted connector credentials.",
+            "category": "fullstack",
+            "liveUrl": "#",
+            "githubUrl": "#"
+        },
+        {
+            "id": 103,
+            "title": "Assets BooX 365",
+            "description": "An IT and fixed-asset management microservice for the BooX-365 suite — tracking the estate from procurement through assignment, maintenance and disposal.",
+            "type": "professional",
+            "company": "DGi Worx",
+            "role": "Full-Stack Developer",
+            "features": [
+                "Asset lifecycle state machine — available, assigned, maintenance, disposed",
+                "Check-out and return workflows with bulk multi-asset assignment",
+                "Maintenance scheduling that auto-locks and releases assets",
+                "Warranty and expiry alerting on a rolling date window",
+                "Bulk CSV import with per-row validation and error reporting",
+                "Recharts reporting dashboard with CSV export across six reports",
+                "SSO via OAuth2 PKCE with RS256 token verification and gRPC fallback"
+            ],
+            "technologies": [
+                "React",
+                "TypeScript",
+                "FastAPI",
+                "PostgreSQL",
+                "gRPC",
+                "Recharts",
+                "Tailwind CSS",
+                "CI/CD"
+            ],
+            "mainTech": "A stateless FastAPI + PostgreSQL microservice fronted by a React/Vite SPA that owns no identity of its own — verifying IAM-issued RS256 JWTs with a cached public key, falling back to gRPC, and sourcing employee records from the HR service over REST.",
+            "category": "fullstack",
+            "liveUrl": "#",
+            "githubUrl": "#"
+        },
+        {
+            "id": 104,
+            "title": "StitchCart",
+            "description": "A made-to-measure tailoring e-commerce site — \"Your Style, Stitched to Perfection\" — built on WordPress to connect Indian artisans with custom-fit orders.",
+            "type": "professional",
+            "company": "DGi Worx",
+            "role": "Frontend Developer",
+            "features": [
+                "Custom WordPress theme built from a bespoke HTML/SCSS design",
+                "WooCommerce catalog with size, colour and price faceted filtering",
+                "Product pages with made-to-measure size selection and galleries",
+                "Cart, checkout and wishlist flow with cash-on-delivery",
+                "Flash-sale countdown timers and promotional merchandising blocks",
+                "Blog, FAQ, reviews and store-locator content templates",
+                "Fully responsive layout with GSAP and Swiper-driven animation"
+            ],
+            "technologies": [
+                "WordPress",
+                "WooCommerce",
+                "PHP",
+                "SCSS",
+                "JavaScript",
+                "Bootstrap"
+            ],
+            "mainTech": "A custom WordPress theme developed from a hand-built HTML/SCSS design system, with WooCommerce powering the catalog, cart and checkout, and vendored client-side libraries — Swiper, MixItUp, noUiSlider and GSAP — handling carousels, filtering and scroll animation.",
+            "category": "frontend",
+            "liveUrl": "#",
+            "githubUrl": "#"
+        },
         {
             "id": 1,
             "title": "Smart Job Portal",
@@ -72,22 +205,26 @@
                 "Express.js",
                 "MySQL"
             ],
+            "mainTech": "React & MERN Stack: Leverages React for a dynamic frontend and Express/Node for a scalable backend with real-time job updates.",
             "category": "fullstack",
             "liveUrl": "https://smart-job-portal-iota.vercel.app/jobs",
-            "githubUrl": "https://github.com/Kalai-hub18/Smart-Job-Portal.git"
+            "githubUrl": "https://github.com/Kalai-hub18/Smart-Job-Portal.git",
+            "type": "personal"
         },
         {
             "id": 2,
             "title": "Pastebin Lite",
             "description": "A lightweight paste-sharing application with fast data storage using Redis and server-side rendering.",
-            "image": "/project-images/pastebin-lite.png",
+            "image": "/project-images/paste-bin-lite.png",
             "technologies": [
                 "Next.js",
                 "Upstash Redis"
             ],
+            "mainTech": "Next.js & Redis: Utilizes Next.js for server-side rendering and Upstash Redis for lightning-fast, persistent text snippet storage.",
             "category": "fullstack",
             "liveUrl": "https://pastebin-lite-beige-psi.vercel.app/",
-            "githubUrl": "#"
+            "githubUrl": "#",
+            "type": "personal"
         },
         {
             "id": 3,
@@ -98,23 +235,27 @@
                 "React",
                 "JavaScript"
             ],
+            "mainTech": "React State Management: Demonstrates efficient handling of dynamic data through React Hooks and state transitions for seamless CRUD operations.",
             "category": "backend",
             "liveUrl": "https://react-crudoperations-practice.netlify.app/",
-            "githubUrl": "#"
+            "githubUrl": "#",
+            "type": "personal"
         },
         {
             "id": 4,
             "title": "Notes App",
             "description": "A simple notes application for creating, editing, and deleting notes using vanilla JavaScript.",
-            "image": null,
+            "image": "/project-images/notes-app.png",
             "technologies": [
                 "HTML",
                 "CSS",
                 "JavaScript"
             ],
+            "mainTech": "Vanilla JavaScript: Showcases core DOM manipulation and local storage integration for persistent data without external frameworks.",
             "category": "frontend",
             "liveUrl": "https://practicenoteapp.netlify.app/",
-            "githubUrl": "#"
+            "githubUrl": "#",
+            "type": "personal"
         },
         {
             "id": 5,
@@ -125,57 +266,65 @@
                 "React",
                 "API Integration"
             ],
+            "mainTech": "REST API Integration: Processes live meteorological data from a third-party API to deliver accurate, responsive weather updates.",
             "category": "frontend",
             "liveUrl": "https://kalaiweatherforecastingwebsite.netlify.app/",
-            "githubUrl": "#"
+            "githubUrl": "#",
+            "type": "personal"
         },
         {
             "id": 6,
-            "title": "appointment Tracker",
-            "description": "A appointment tracker application that allows you to track your appointments and reminders.",
+            "title": "Appointment Tracker",
+            "description": "An appointment tracker application that allows you to track your appointments and reminders.",
             "image": "/project-images/appointment-tracker.png",
             "technologies": [
                 "HTML",
                 "CSS",
                 "JavaScript"
             ],
+            "mainTech": "Frontend Interactivity: Utilizes CSS Grid and Flexbox for a clean layout, combined with JS for dynamic appointment scheduling.",
             "category": "frontend",
             "liveUrl": "https://appointments-tracker.netlify.app/",
-            "githubUrl": "https://github.com/Kalai-hub18/Appointment-Tracker.git"
+            "githubUrl": "https://github.com/Kalai-hub18/Appointment-Tracker.git",
+            "type": "personal"
         },
         {
             "id": 7,
             "title": "Smart Bookmark App",
             "description": "A bookmark manager to save, organize, and search links with tags and quick access—built with the Next.js App Router and server-ready APIs.",
-            "image": null,
+            "image": "/project-images/smart-bookmarks.png",
             "technologies": [
                 "Next.js",
                 "React",
                 "supabase"
             ],
+            "mainTech": "Next.js & Supabase: Combines modern routing with a powerful backend-as-a-service for secure, real-time data persistence.",
             "category": "fullstack",
             "liveUrl": "https://smart-bookmarks-git-main-kalais-projects-a41967d6.vercel.app/",
-            "githubUrl": "https://github.com/Kalai-hub18/Smart-Bookmarks.git"
+            "githubUrl": "https://github.com/Kalai-hub18/Smart-Bookmarks.git",
+            "type": "personal"
         },
         {
             "id": 8,
             "title": "Subscription Management Dashboard",
             "description": "A full-featured subscription management system with user authentication, plan tracking, and analytics dashboard.",
-            "image": "/project-images/subscription-management-dashboard.png",
+            "image": "/project-images/subscription.png",
             "technologies": [
                 "MongoDB",
                 "Express.js",
                 "React",
                 "Node.js"
             ],
+            "mainTech": "Full-Stack MERN: Implements complex business logic including role-based access control and usage-based analytics visualization.",
             "category": "fullstack",
             "liveUrl": "https://subscription-dashboard-task-hgqk.vercel.app/",
-            "githubUrl": "https://github.com/Kalai-hub18/subscription-management-dashboard.git"
+            "githubUrl": "https://github.com/Kalai-hub18/subscription-management-dashboard.git",
+            "type": "personal"
         }
     ],
     "social": {
-        "github": "https://github.com",
-        "linkedin": "https://linkedin.com",
+        "github": "https://github.com/kalairamani2001",
+        "linkedin": "https://linkedin.com/in/kalai118",
         "twitter": "https://twitter.com",
         "instagram": "https://instagram.com"
     }

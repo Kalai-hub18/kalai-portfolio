@@ -9,8 +9,8 @@ const contactInfo = [
   {
     icon: <HiMail className="text-2xl" />,
     label: 'Email',
-    value: 'kalairamani2001@gmail.com',
-    href: 'mailto:kalairamani2001@gmail.com',
+    value: 'kalaiselvikamalakanan@gmail.com',
+    href: 'mailto:kalaiselvikamalakanan@gmail.com',
   },
   {
     icon: <HiPhone className="text-2xl" />,
@@ -94,7 +94,7 @@ const Contact = () => {
       setTouched({});
       setTimeout(() => setSubmitted(false), 5000);
     } catch {
-      setSubmitError('Could not send message. Try emailing directly at kalairamani2001@gmail.com');
+      setSubmitError('Could not send message. Try emailing directly at kalaiselvikamalakanan@gmail.com');
     } finally {
       setIsSubmitting(false);
     }

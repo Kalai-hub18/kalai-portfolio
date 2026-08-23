@@ -1,11 +1,15 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HiExternalLink, HiCode, HiX, HiChip, HiArrowLeft, HiArrowRight } from 'react-icons/hi';
+import { HiExternalLink, HiCode, HiX, HiChip, HiArrowLeft, HiArrowRight, HiBriefcase, HiCheckCircle } from 'react-icons/hi';
 import { mediaUrl } from '../api.js';
 
 /* ─── Category config ──────────────────────────────────────────── */
 const CATEGORIES = ['all', 'frontend', 'backend', 'fullstack'];
 const catLabel = { all: 'All', frontend: 'Frontend', backend: 'Backend', fullstack: 'Full Stack' };
+
+/* ─── Work-type config (personal vs. professional) ─────────────── */
+const TYPES = ['all', 'professional', 'personal'];
+const typeLabel = { all: 'All Work', professional: 'Professional', personal: 'Personal' };
 
 const catAccent = {
   fullstack: { bg: 'bg-violet-500', text: 'text-violet-600 dark:text-violet-300' },
@@ -15,60 +19,85 @@ const catAccent = {
 const getAccent = (cat) => catAccent[cat] ?? catAccent.fullstack;
 
 /* ─── Project Card ─────────────────────────────────────────────── */
-const ProjectCard = ({ project, isActive, onClick, cardRef }) => {
+const ProjectCard = ({ project, isActive, onClick }) => {
   const accent  = getAccent(project.category);
   const initial = project.title.charAt(0).toUpperCase();
+  const isPro   = project.type === 'professional';
 
   return (
     <motion.div
-      ref={cardRef}
+      data-card
       onClick={() => onClick(project)}
-      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      animate={{
+        scale:   isActive ? 1 : 0.9,
+        opacity: isActive ? 1 : 0.4,
+        y:       isActive ? 0 : 8,
+      }}
+      transition={{ type: 'spring', stiffness: 260, damping: 30 }}
+      whileHover={isActive ? { y: -6 } : { opacity: 0.7 }}
       className={`
-        relative flex-shrink-0 w-[300px] sm:w-[340px] cursor-pointer rounded-2xl
-        border transition-all duration-300 select-none snap-center
+        relative flex-shrink-0 w-[300px] sm:w-[360px] cursor-pointer rounded-2xl
+        border select-none overflow-hidden
         ${isActive
-          ? 'border-teal-500 bg-teal-50 dark:bg-[#1a2744] scale-[1.02]'
-          : 'border-gray-200 dark:border-white/8 bg-white dark:bg-[#111c35] hover:border-gray-300 dark:hover:border-white/20'}
+          ? 'border-teal-500/70 bg-white dark:bg-[#16233f] shadow-xl shadow-teal-500/10 dark:shadow-black/40 z-10'
+          : 'border-gray-200 dark:border-white/8 bg-white dark:bg-[#101b33]'}
       `}
     >
-      {/* Active teal ring */}
-      {isActive && (
-        <div
-          className="absolute inset-0 rounded-2xl pointer-events-none"
-          style={{ boxShadow: 'inset 0 0 0 2px rgba(20,184,166,0.7)' }}
-        />
-      )}
+      {/* Accent bar — only on the focused card */}
+      <div
+        className={`absolute top-0 left-0 right-0 h-[3px] ${accent.bg} transition-opacity duration-300`}
+        style={{ opacity: isActive ? 1 : 0 }}
+      />
 
-      {/* Big quote mark decoration */}
-      <span className="absolute top-5 right-5 text-6xl font-black text-gray-200 dark:text-white/5 leading-none select-none pointer-events-none">
-        "
-      </span>
-
-      <div className="p-6 flex flex-col h-full min-h-[210px]">
-        {/* Category pill */}
-        <div className="mb-4">
-          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${accent.bg} text-white`}>
+      <div className="p-6 flex flex-col h-full min-h-[250px]">
+        {/* Header row: category + work type */}
+        <div className="flex items-center gap-2 mb-4">
+          <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-widest ${accent.bg} text-white`}>
             {catLabel[project.category]}
           </span>
+          {isPro && (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-widest border border-teal-500/40 text-teal-600 dark:text-teal-400 bg-teal-500/5">
+              <HiBriefcase size={11} /> Work
+            </span>
+          )}
         </div>
 
-        {/* Description as quote */}
-        <p className="text-[13px] text-gray-600 dark:text-white/70 leading-relaxed flex-1 italic">
-          "{project.description}"
+        {/* Title first — it's what people scan for */}
+        <h3 className="text-lg font-black text-gray-900 dark:text-white leading-snug mb-2">
+          {project.title}
+        </h3>
+
+        {/* Company line for professional work */}
+        {isPro && project.company && (
+          <p className="text-[11px] font-bold text-gray-400 dark:text-white/35 mb-3 tracking-wide">
+            {project.company}{project.role ? ` · ${project.role}` : ''}
+          </p>
+        )}
+
+        <p className="text-[13px] text-gray-600 dark:text-white/60 leading-relaxed flex-1">
+          {project.description}
         </p>
 
-        {/* Author row */}
-        <div className="flex items-center gap-3 mt-5 pt-5 border-t border-gray-100 dark:border-white/8">
-          <div className={`w-10 h-10 rounded-xl ${accent.bg} flex items-center justify-center text-white font-black text-base flex-shrink-0`}>
+        {/* Top features — the substance of the card */}
+        {project.features?.length > 0 && (
+          <ul className="mt-4 space-y-1.5">
+            {project.features.slice(0, 3).map((f) => (
+              <li key={f} className="flex items-start gap-2 text-[12px] text-gray-500 dark:text-white/45 leading-snug">
+                <span className={`mt-[6px] w-1 h-1 rounded-full flex-shrink-0 ${accent.bg}`} />
+                <span className="truncate">{f}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {/* Footer: stack */}
+        <div className="flex items-center gap-3 mt-5 pt-4 border-t border-gray-100 dark:border-white/8">
+          <div className={`w-9 h-9 rounded-lg ${accent.bg} flex items-center justify-center text-white font-black text-sm flex-shrink-0`}>
             {initial}
           </div>
-          <div className="min-w-0">
-            <p className="text-sm font-bold text-gray-900 dark:text-white truncate">{project.title}</p>
-            <p className={`text-[11px] font-semibold truncate ${accent.text}`}>
-              {project.technologies?.slice(0, 2).join(' · ')}
-            </p>
-          </div>
+          <p className={`text-[11px] font-semibold truncate ${accent.text}`}>
+            {project.technologies?.slice(0, 3).join(' · ')}
+          </p>
         </div>
       </div>
     </motion.div>
@@ -77,8 +106,11 @@ const ProjectCard = ({ project, isActive, onClick, cardRef }) => {
 
 /* ─── Detail Modal ─────────────────────────────────────────────── */
 const DetailModal = ({ project, onClose }) => {
-  const imageSrc = mediaUrl(project.image) || `https://picsum.photos/seed/${project.id}/1200/700`;
   const accent   = getAccent(project.category);
+  /* Professional work has no public screenshot — use a branded gradient panel
+     instead of a random stock photo, which reads as filler. */
+  const imageSrc = mediaUrl(project.image)
+    || (project.type === 'professional' ? null : `https://picsum.photos/seed/${project.id}/1200/700`);
 
   useEffect(() => {
     const fn = (e) => { if (e.key === 'Escape') onClose(); };
@@ -121,7 +153,15 @@ const DetailModal = ({ project, onClose }) => {
         </button>
 
         <div className="relative h-52 sm:h-64 flex-shrink-0 overflow-hidden rounded-t-3xl">
-          <img src={imageSrc} alt={project.title} className="w-full h-full object-cover opacity-80" />
+          {imageSrc ? (
+            <img src={imageSrc} alt={project.title} className="w-full h-full object-cover opacity-80" />
+          ) : (
+            <div className="w-full h-full bg-gradient-to-br from-[#16233f] via-[#0f1e3a] to-[#0b1526] flex items-center justify-center">
+              <span className={`w-20 h-20 rounded-2xl ${accent.bg} flex items-center justify-center text-white font-black text-4xl`}>
+                {project.title.charAt(0).toUpperCase()}
+              </span>
+            </div>
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
           <div className="absolute top-4 left-5">
             <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest text-white ${accent.bg}`}>
@@ -136,9 +176,43 @@ const DetailModal = ({ project, onClose }) => {
         </div>
 
         <div className="p-6 sm:p-8 space-y-6">
-          <p className="text-[15px] text-gray-600 dark:text-white/70 leading-relaxed italic">
-            "{project.description}"
+          {/* Role & context for professional work */}
+          {project.type === 'professional' && (
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px]">
+              {project.company && (
+                <span className="flex items-center gap-1.5 font-bold text-gray-700 dark:text-white/70">
+                  <HiBriefcase size={14} className="text-teal-500" /> {project.company}
+                </span>
+              )}
+              {project.role && (
+                <span className="text-gray-500 dark:text-white/45">{project.role}</span>
+              )}
+              {project.period && (
+                <span className="text-gray-400 dark:text-white/30">{project.period}</span>
+              )}
+            </div>
+          )}
+
+          <p className="text-[15px] text-gray-600 dark:text-white/70 leading-relaxed">
+            {project.description}
           </p>
+
+          {/* Key features — the real substance */}
+          {project.features?.length > 0 && (
+            <div>
+              <p className="text-[11px] font-black uppercase tracking-widest text-gray-400 dark:text-white/30 mb-3">
+                Key Features
+              </p>
+              <ul className="grid sm:grid-cols-2 gap-x-5 gap-y-2.5">
+                {project.features.map(f => (
+                  <li key={f} className="flex items-start gap-2.5 text-[13px] text-gray-600 dark:text-white/60 leading-snug">
+                    <HiCheckCircle size={15} className="text-teal-500 flex-shrink-0 mt-[1px]" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {project.mainTech && (
             <div className="p-5 rounded-2xl border border-teal-500/20 bg-teal-50 dark:bg-teal-500/5">
@@ -186,13 +260,16 @@ const Projects = () => {
   const [loading, setLoading]                 = useState(true);
   const [error, setError]                     = useState(null);
   const [activeCategory, setActiveCategory]   = useState('all');
+  const [activeType, setActiveType]           = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeIndex, setActiveIndex]         = useState(0);
 
-  const trackRef   = useRef(null);
-  const cardRefs   = useRef([]);      // one ref per card
-  const isPaused   = useRef(false);
-  const autoRef    = useRef(null);
+  const viewportRef = useRef(null);
+  const isPaused    = useRef(false);
+  const autoRef     = useRef(null);
+
+  /* Measured viewport + card geometry drives the transform maths */
+  const [geo, setGeo] = useState({ viewport: 0, card: 340, gap: 20 });
 
   /* ── Load data ── */
   useEffect(() => {
@@ -214,77 +291,100 @@ const Projects = () => {
     return () => { cancelled = true; };
   }, []);
 
-  const filtered = activeCategory === 'all'
+  /* Work-type narrows first, then tech category — the two axes are independent */
+  const byType = activeType === 'all'
     ? projects
-    : projects.filter(p => p.category === activeCategory);
+    : projects.filter(p => (p.type ?? 'personal') === activeType);
 
-  useEffect(() => { setActiveIndex(0); }, [activeCategory]);
+  const filtered = activeCategory === 'all'
+    ? byType
+    : byType.filter(p => p.category === activeCategory);
 
-  /* ── Scroll a specific card to the centre of the track ── */
-  const scrollToIndex = useCallback((index) => {
-    const track = trackRef.current;
-    const card  = cardRefs.current[index];
-    if (!track || !card) return;
-    const targetLeft = card.offsetLeft - (track.offsetWidth / 2) + (card.offsetWidth / 2);
-    track.scrollTo({ left: targetLeft, behavior: 'smooth' });
-  }, []);
+  useEffect(() => { setActiveIndex(0); }, [activeCategory, activeType]);
 
-  /* ── After scroll settles, read which card is actually centred ── */
-  const syncActiveFromScroll = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const trackCenter = track.scrollLeft + track.offsetWidth / 2;
-    let closest = 0;
-    let minDist = Infinity;
-    cardRefs.current.forEach((card, i) => {
-      if (!card) return;
-      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-      const dist = Math.abs(trackCenter - cardCenter);
-      if (dist < minDist) { minDist = dist; closest = i; }
-    });
-    setActiveIndex(closest);
-  }, []);
-
-  /* ── Listen to scroll end to keep dot/highlight in sync ── */
+  /* ── Measure viewport and card so the transform can centre exactly.
+        Card width and gap MUST be read from the DOM, not assumed: any drift
+        between the assumed step and the real one compounds per card and walks
+        the highlight off the centred card. ── */
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    let timer;
-    const onScroll = () => {
-      clearTimeout(timer);
-      timer = setTimeout(syncActiveFromScroll, 120);
+    const measure = () => {
+      const vp = viewportRef.current;
+      if (!vp) return;
+      const viewport = vp.offsetWidth;
+      const cards    = vp.querySelectorAll('[data-card]');
+      let card = viewport >= 640 ? 360 : 300;
+      let gap  = 20;
+      if (cards.length) {
+        /* offsetWidth/offsetLeft are LAYOUT values — unaffected by the scale
+           transform on inactive cards, unlike getBoundingClientRect(). */
+        card = cards[0].offsetWidth;
+        if (cards.length > 1) {
+          gap = Math.max(0, cards[1].offsetLeft - cards[0].offsetLeft - card);
+        }
+      }
+      setGeo({ viewport, card, gap });
     };
-    track.addEventListener('scroll', onScroll, { passive: true });
-    return () => { track.removeEventListener('scroll', onScroll); clearTimeout(timer); };
-  }, [syncActiveFromScroll, filtered]);
+    measure();
+    /* Re-measure after layout settles and whenever the box changes size */
+    const raf = requestAnimationFrame(measure);
+    const ro  = new ResizeObserver(measure);
+    if (viewportRef.current) ro.observe(viewportRef.current);
+    window.addEventListener('resize', measure);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [filtered.length]);
+
+  /* ── Infinite loop: render the list three times and keep the active index
+        in the middle copy, so there is never a start or end edge. ── */
+  const n     = filtered.length;
+  const loops = n > 1 ? 3 : 1;
+  const loopCards = loops === 3 ? [...filtered, ...filtered, ...filtered] : filtered;
+
+  /* activeIndex is unbounded — it can go negative or past n. Modulo maps it
+     back onto the real project for highlighting and dots. */
+  const realIndex = n > 0 ? ((activeIndex % n) + n) % n : 0;
+
+  /* Offset so the active card sits dead-centre of the viewport. The +n shift
+     puts us in the middle copy, giving n cards of runway on either side. */
+  const step   = geo.card + geo.gap;
+  const offset = geo.viewport / 2 - geo.card / 2 - (activeIndex + (loops === 3 ? n : 0)) * step;
 
   /* ── Navigation ── */
+  const pauseAuto = useCallback(() => {
+    isPaused.current = true;
+    clearTimeout(autoRef.current);
+    autoRef.current = setTimeout(() => { isPaused.current = false; }, 6000);
+  }, []);
+
   const goTo = useCallback((index) => {
     setActiveIndex(index);
-    scrollToIndex(index);
-    isPaused.current = true;
-    clearTimeout(autoRef._pauseTimer);
-    autoRef._pauseTimer = setTimeout(() => { isPaused.current = false; }, 5000);
-  }, [scrollToIndex]);
+    pauseAuto();
+  }, [pauseAuto]);
 
-  const canPrev = activeIndex > 0;
-  const canNext = activeIndex < filtered.length - 1;
-  const prev = () => { if (canPrev) goTo(activeIndex - 1); };
-  const next = () => { if (canNext) goTo(activeIndex + 1); };
+  const prev = () => goTo(activeIndex - 1);
+  const next = () => goTo(activeIndex + 1);
 
-  /* ── Auto-advance ── */
+  /* activeIndex must stay inside the rendered window — slot i covers unbounded
+     index i-n, so [-n, 2n) is the valid range. We let it run one full lap past
+     the middle copy, then rebase AFTER the animation settles (see onAnimation-
+     Complete below) so the wrap is never visible mid-glide. */
+  const needsRebase = n > 1 && (activeIndex >= n || activeIndex < 0);
+  const rebase = useCallback(() => {
+    setActiveIndex(i => (n > 1 ? ((i % n) + n) % n : i));
+  }, [n]);
+
+  /* ── Auto-advance — never stops, just keeps counting up ── */
   useEffect(() => {
-    if (filtered.length <= 1) return;
+    if (n <= 1) return;
     const id = setInterval(() => {
       if (isPaused.current || selectedProject) return;
-      setActiveIndex(prev => {
-        const next = prev >= filtered.length - 1 ? 0 : prev + 1;
-        scrollToIndex(next);
-        return next;
-      });
-    }, 3000);
+      setActiveIndex(i => i + 1);
+    }, 3500);
     return () => clearInterval(id);
-  }, [filtered, selectedProject, scrollToIndex]);
+  }, [n, selectedProject]);
 
   /* ── Keyboard ── */
   useEffect(() => {
@@ -325,36 +425,57 @@ const Projects = () => {
             </div>
 
             <div className="flex items-center gap-3 self-start sm:self-auto">
-              <button onClick={prev} disabled={!canPrev} aria-label="Previous project"
-                className={`w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-200 ${
-                  canPrev
-                    ? 'border-gray-300 dark:border-white/25 text-gray-600 dark:text-white hover:border-teal-500 hover:text-teal-500 hover:bg-teal-50 dark:hover:border-teal-400 dark:hover:text-teal-400 dark:hover:bg-teal-400/10'
-                    : 'border-gray-200 dark:border-white/10 text-gray-300 dark:text-white/20 cursor-not-allowed'
-                }`}>
+              {/* Always enabled — the carousel loops in both directions */}
+              <button onClick={prev} aria-label="Previous project"
+                className="w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-200 border-gray-300 dark:border-white/25 text-gray-600 dark:text-white hover:border-teal-500 hover:text-teal-500 hover:bg-teal-50 dark:hover:border-teal-400 dark:hover:text-teal-400 dark:hover:bg-teal-400/10">
                 <HiArrowLeft size={18} />
               </button>
-              <button onClick={next} disabled={!canNext} aria-label="Next project"
-                className={`w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-200 ${
-                  canNext
-                    ? 'border-gray-300 dark:border-white/25 text-gray-600 dark:text-white hover:border-teal-500 hover:text-teal-500 hover:bg-teal-50 dark:hover:border-teal-400 dark:hover:text-teal-400 dark:hover:bg-teal-400/10'
-                    : 'border-gray-200 dark:border-white/10 text-gray-300 dark:text-white/20 cursor-not-allowed'
-                }`}>
+              <button onClick={next} aria-label="Next project"
+                className="w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-200 border-gray-300 dark:border-white/25 text-gray-600 dark:text-white hover:border-teal-500 hover:text-teal-500 hover:bg-teal-50 dark:hover:border-teal-400 dark:hover:text-teal-400 dark:hover:bg-teal-400/10">
                 <HiArrowRight size={18} />
               </button>
             </div>
           </div>
 
-          {/* Category filter */}
+          {/* Work-type segmented control — the primary axis */}
+          <div className="inline-flex p-1 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/8 mb-4"
+               role="tablist" aria-label="Filter by work type">
+            {TYPES.map(t => {
+              const count = t === 'all'
+                ? projects.length
+                : projects.filter(p => (p.type ?? 'personal') === t).length;
+              return (
+                <button key={t} role="tab" aria-selected={activeType === t}
+                  onClick={() => { setActiveType(t); pauseAuto(); }}
+                  className={`relative flex items-center gap-2 px-4 py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-colors duration-200 ${
+                    activeType === t
+                      ? 'bg-white dark:bg-[#1a2744] text-gray-900 dark:text-white shadow-sm'
+                      : 'text-gray-500 dark:text-white/40 hover:text-gray-700 dark:hover:text-white/70'
+                  }`}>
+                  {t === 'professional' && <HiBriefcase size={12} />}
+                  {typeLabel[t]}
+                  <span className={`text-[10px] font-black ${
+                    activeType === t ? 'text-teal-500' : 'text-gray-400 dark:text-white/25'
+                  }`}>{count}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Category filter — scoped to the current work type */}
           <div className="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filter projects">
             {CATEGORIES.map(cat => {
-              const count = cat === 'all' ? projects.length : projects.filter(p => p.category === cat).length;
+              const count = cat === 'all' ? byType.length : byType.filter(p => p.category === cat).length;
+              const disabled = count === 0;
               return (
-                <button key={cat} role="tab" aria-selected={activeCategory === cat}
-                  onClick={() => { setActiveCategory(cat); isPaused.current = true; setTimeout(() => { isPaused.current = false; }, 5000); }}
+                <button key={cat} role="tab" aria-selected={activeCategory === cat} disabled={disabled}
+                  onClick={() => { setActiveCategory(cat); pauseAuto(); }}
                   className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider transition-all duration-200 ${
                     activeCategory === cat
                       ? 'bg-teal-500 text-white'
-                      : 'border border-gray-300 dark:border-white/15 text-gray-600 dark:text-white/50 hover:border-teal-500 hover:text-teal-600 dark:hover:border-teal-500/50 dark:hover:text-teal-400 hover:bg-teal-50 dark:hover:bg-transparent'
+                      : disabled
+                        ? 'border border-gray-200 dark:border-white/8 text-gray-300 dark:text-white/15 cursor-not-allowed'
+                        : 'border border-gray-300 dark:border-white/15 text-gray-600 dark:text-white/50 hover:border-teal-500 hover:text-teal-600 dark:hover:border-teal-500/50 dark:hover:text-teal-400 hover:bg-teal-50 dark:hover:bg-transparent'
                   }`}>
                   {catLabel[cat]}
                   <span className={`w-4 h-4 rounded-full text-[10px] flex items-center justify-center font-black ${
@@ -379,39 +500,62 @@ const Projects = () => {
 
           {!loading && !error && (
             <AnimatePresence mode="wait">
-              <motion.div key={activeCategory}
+              <motion.div key={`${activeType}-${activeCategory}`}
                 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
                 {filtered.length > 0 ? (
                   <>
-                    {/* Card track — snap-x centres each card */}
+                    {/* Looping viewport — the list is tripled and transformed,
+                        so there is no start or end gap in either direction. */}
                     <div
-                      ref={trackRef}
+                      ref={viewportRef}
                       onMouseEnter={() => { isPaused.current = true; }}
                       onMouseLeave={() => { isPaused.current = false; }}
-                      className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory"
-                      style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+                      className="relative overflow-hidden py-4 -mx-4 sm:-mx-6"
+                      style={{
+                        WebkitMaskImage:
+                          'linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%)',
+                        maskImage:
+                          'linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%)',
+                      }}
                     >
-                      {/* Padding spacers so the first/last card can snap to centre */}
-                      <div className="flex-shrink-0" style={{ width: 'calc(50% - 170px)' }} />
-                      {filtered.map((project, i) => (
-                        <ProjectCard
-                          key={project.id}
-                          project={project}
-                          isActive={i === activeIndex}
-                          cardRef={el => { cardRefs.current[i] = el; }}
-                          onClick={(p) => { goTo(i); setSelectedProject(p); }}
-                        />
-                      ))}
-                      <div className="flex-shrink-0" style={{ width: 'calc(50% - 170px)' }} />
+                      <motion.div
+                        className="flex gap-5"
+                        animate={{ x: offset }}
+                        transition={{ type: 'spring', stiffness: 220, damping: 32 }}
+                        onAnimationComplete={() => { if (needsRebase) rebase(); }}
+                      >
+                        {loopCards.map((project, i) => {
+                          const copy = loops === 3 ? Math.floor(i / n) : 0;
+                          /* Slot `i` sits at unbounded index (i - n): the transform
+                             places slot (activeIndex + n) at the centre, so this is
+                             the index that would centre THIS card. Highlight and
+                             click-target both derive from it, which keeps them in
+                             agreement no matter how far activeIndex has looped. */
+                          const unbounded = loops === 3 ? i - n : i;
+                          const centred   = unbounded === activeIndex;
+                          return (
+                            <ProjectCard
+                              key={`${project.id}-${copy}`}
+                              project={project}
+                              isActive={centred}
+                              onClick={(p) => { goTo(unbounded); setSelectedProject(p); }}
+                            />
+                          );
+                        })}
+                      </motion.div>
                     </div>
 
                     {/* Dot indicators */}
                     <div className="flex items-center justify-center gap-2 mt-6">
                       {filtered.map((_, i) => (
-                        <button key={i} onClick={() => goTo(i)} aria-label={`Go to project ${i + 1}`}
+                        <button key={i}
+                          onClick={() => goTo(activeIndex + ((i - realIndex + n) % n <= n / 2
+                            ? (i - realIndex + n) % n
+                            : (i - realIndex + n) % n - n))}
+                          aria-label={`Go to project ${i + 1}`}
                           className={`rounded-full transition-all duration-300 ${
-                            i === activeIndex
+                            i === realIndex
                               ? 'w-6 h-2 bg-teal-500'
                               : 'w-2 h-2 bg-gray-300 dark:bg-white/20 hover:bg-gray-400 dark:hover:bg-white/40'
                           }`} />
@@ -419,7 +563,7 @@ const Projects = () => {
                     </div>
 
                     <p className="text-center text-[11px] text-gray-400 dark:text-white/25 font-bold mt-4 tracking-wider">
-                      {activeIndex + 1} / {filtered.length} — click any card to view details
+                      {realIndex + 1} / {filtered.length} — click any card to view details
                     </p>
                   </>
                 ) : (
@@ -427,7 +571,7 @@ const Projects = () => {
                     <div className="w-14 h-14 rounded-2xl bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 flex items-center justify-center mb-4 text-2xl">📂</div>
                     <p className="font-bold text-gray-700 dark:text-white/70 mb-1">No projects in this category</p>
                     <p className="text-sm text-gray-400 dark:text-white/30 mb-5">Try a different filter</p>
-                    <button onClick={() => setActiveCategory('all')}
+                    <button onClick={() => { setActiveCategory('all'); setActiveType('all'); }}
                       className="px-5 py-2 rounded-full bg-teal-500 text-white text-xs font-black uppercase tracking-wider hover:bg-teal-400 transition-colors">
                       View all
                     </button>
