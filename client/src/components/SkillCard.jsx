@@ -10,7 +10,7 @@ const SkillCard = ({ skill, index }) => {
       viewport={{ once: true }}
       transition={{ delay: index * 0.05, duration: 0.3 }}
       whileHover={{ y: -4 }}
-      className="card text-center p-5 group"
+      className="card text-center p-3 sm:p-5 group"
       role="listitem"
     >
       <div

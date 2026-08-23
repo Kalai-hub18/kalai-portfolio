@@ -45,7 +45,7 @@ const ThemeToggle = () => {
   return (
     <motion.button
       onClick={() => setIsDark(prev => !prev)}
-      className="p-2 rounded-full bg-gray-100 dark:bg-surface-100 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-surface-200 transition-colors duration-200"
+      className="p-3 min-[1000px]:p-2 rounded-full bg-gray-100 dark:bg-surface-100 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-surface-200 transition-colors duration-200"
       whileTap={{ scale: 0.95 }}
       whileHover={{ rotate: 15 }}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}

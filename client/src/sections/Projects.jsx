@@ -36,7 +36,7 @@ const ProjectCard = ({ project, isActive, onClick }) => {
       transition={{ type: 'spring', stiffness: 260, damping: 30 }}
       whileHover={isActive ? { y: -6 } : { opacity: 0.7 }}
       className={`
-        relative flex-shrink-0 w-[300px] sm:w-[360px] cursor-pointer rounded-2xl
+        relative flex-shrink-0 w-[min(300px,calc(100vw-4.5rem))] sm:w-[360px] cursor-pointer rounded-2xl
         border select-none overflow-hidden
         ${isActive
           ? 'border-teal-500/70 bg-white dark:bg-[#16233f] shadow-xl shadow-teal-500/10 dark:shadow-black/40 z-10'
@@ -147,12 +147,12 @@ const DetailModal = ({ project, onClose }) => {
         <button
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-gray-100 dark:bg-white/10 hover:bg-red-100 dark:hover:bg-red-500/20 text-gray-500 dark:text-white/60 hover:text-red-500 dark:hover:text-red-400 flex items-center justify-center transition-colors"
+          className="sticky sm:absolute top-4 right-4 self-end z-20 w-11 h-11 flex-shrink-0 rounded-full bg-gray-100/90 dark:bg-white/10 backdrop-blur-sm hover:bg-red-100 dark:hover:bg-red-500/20 text-gray-500 dark:text-white/60 hover:text-red-500 dark:hover:text-red-400 flex items-center justify-center transition-colors"
         >
           <HiX size={17} />
         </button>
 
-        <div className="relative h-52 sm:h-64 flex-shrink-0 overflow-hidden rounded-t-3xl">
+        <div className="relative h-36 sm:h-52 md:h-64 flex-shrink-0 overflow-hidden rounded-t-3xl">
           {imageSrc ? (
             <img src={imageSrc} alt={project.title} className="w-full h-full object-cover opacity-80" />
           ) : (
@@ -352,6 +352,17 @@ const Projects = () => {
   const step   = geo.card + geo.gap;
   const offset = geo.viewport / 2 - geo.card / 2 - (activeIndex + (loops === 3 ? n : 0)) * step;
 
+  /* The edge fade must start OUTSIDE the active card, otherwise the focused
+     card washes out at its own edges — which is what happens on narrow screens
+     where a fixed percentage lands inside the card. Derive it from the real
+     gutter, and drop the mask entirely when there is no room to fade. */
+  const gutter   = Math.max(0, (geo.viewport - geo.card) / 2);
+  const fadePct  = geo.viewport > 0 ? (gutter / geo.viewport) * 100 : 0;
+  const maskStyle = fadePct < 6 ? {} : (() => {
+    const g = `linear-gradient(to right, transparent 0, #000 ${fadePct.toFixed(2)}%, #000 ${(100 - fadePct).toFixed(2)}%, transparent 100%)`;
+    return { WebkitMaskImage: g, maskImage: g };
+  })();
+
   /* ── Navigation ── */
   const pauseAuto = useCallback(() => {
     isPaused.current = true;
@@ -438,7 +449,7 @@ const Projects = () => {
           </div>
 
           {/* Work-type segmented control — the primary axis */}
-          <div className="inline-flex p-1 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/8 mb-4"
+          <div className="flex w-full sm:w-auto sm:inline-flex p-1 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/8 mb-4"
                role="tablist" aria-label="Filter by work type">
             {TYPES.map(t => {
               const count = t === 'all'
@@ -447,13 +458,17 @@ const Projects = () => {
               return (
                 <button key={t} role="tab" aria-selected={activeType === t}
                   onClick={() => { setActiveType(t); pauseAuto(); }}
-                  className={`relative flex items-center gap-2 px-4 py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-colors duration-200 ${
+                  className={`relative flex-1 sm:flex-none flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-lg text-[10px] sm:text-[11px] font-black uppercase tracking-wide sm:tracking-wider whitespace-nowrap transition-colors duration-200 ${
                     activeType === t
                       ? 'bg-white dark:bg-[#1a2744] text-gray-900 dark:text-white shadow-sm'
                       : 'text-gray-500 dark:text-white/40 hover:text-gray-700 dark:hover:text-white/70'
                   }`}>
-                  {t === 'professional' && <HiBriefcase size={12} />}
-                  {typeLabel[t]}
+                  {t === 'professional' && <HiBriefcase size={12} className="flex-shrink-0" />}
+                  {/* "All Work" wraps on narrow screens — shorten it there */}
+                  <span className={t === 'all' ? 'sm:hidden' : ''}>
+                    {t === 'all' ? 'All' : typeLabel[t]}
+                  </span>
+                  {t === 'all' && <span className="hidden sm:inline">{typeLabel[t]}</span>}
                   <span className={`text-[10px] font-black ${
                     activeType === t ? 'text-teal-500' : 'text-gray-400 dark:text-white/25'
                   }`}>{count}</span>
@@ -512,12 +527,7 @@ const Projects = () => {
                       onMouseEnter={() => { isPaused.current = true; }}
                       onMouseLeave={() => { isPaused.current = false; }}
                       className="relative overflow-hidden py-4 -mx-4 sm:-mx-6"
-                      style={{
-                        WebkitMaskImage:
-                          'linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%)',
-                        maskImage:
-                          'linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%)',
-                      }}
+                      style={{ ...maskStyle }}
                     >
                       <motion.div
                         className="flex gap-5"
@@ -554,11 +564,13 @@ const Projects = () => {
                             ? (i - realIndex + n) % n
                             : (i - realIndex + n) % n - n))}
                           aria-label={`Go to project ${i + 1}`}
-                          className={`rounded-full transition-all duration-300 ${
+                          className="p-2.5 -m-1 flex items-center justify-center">
+                          <span className={`block rounded-full transition-all duration-300 ${
                             i === realIndex
                               ? 'w-6 h-2 bg-teal-500'
                               : 'w-2 h-2 bg-gray-300 dark:bg-white/20 hover:bg-gray-400 dark:hover:bg-white/40'
                           }`} />
+                        </button>
                       ))}
                     </div>
 

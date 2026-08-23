@@ -75,12 +75,12 @@ const NavigationSidebar = ({ activeTab, setActiveTab }) => {
   return (
     <>
       {/* Mobile: Hamburger */}
-      <div className="fixed top-4 left-4 z-50 md:hidden">
+      <div className="fixed top-3 left-3 z-[70] md:hidden">
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-expanded={isMenuOpen}
           aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className={`w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold transition-all duration-300 shadow-lg
+          className={`w-11 h-11 rounded-full border-2 flex items-center justify-center font-bold transition-all duration-300 shadow-lg
             ${isMenuOpen
               ? 'border-teal-500 bg-teal-500 text-white'
               : 'border-teal-500 text-teal-500 bg-white dark:bg-surface-200 hover:bg-teal-500 hover:text-white'

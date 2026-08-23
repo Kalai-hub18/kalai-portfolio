@@ -17,7 +17,7 @@ const SocialLinks = ({ size = 24, className = '' }) => {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-gray-600 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400 
+                    className="p-2.5 -m-1 inline-flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400
                      transition-colors duration-200"
                     whileHover={{ scale: 1.2, y: -3 }}
                     whileTap={{ scale: 0.9 }}

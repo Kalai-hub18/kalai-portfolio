@@ -140,12 +140,12 @@ const Contact = () => {
                   <div className="w-12 h-12 rounded-xl bg-teal-500/10 flex items-center justify-center text-teal-500">
                     {item.icon}
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-sm text-gray-500 dark:text-gray-400">{item.label}</p>
                     {item.href ? (
                       <a
                         href={item.href}
-                        className="font-medium text-gray-900 dark:text-white hover:text-teal-500 dark:hover:text-teal-400 transition-colors"
+                        className="font-medium text-gray-900 dark:text-white hover:text-teal-500 dark:hover:text-teal-400 transition-colors break-all"
                       >
                         {item.value}
                       </a>

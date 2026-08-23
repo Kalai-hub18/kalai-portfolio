@@ -12,9 +12,14 @@ const RightSidebar = () => {
     <motion.aside
       initial={{ x: 100, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
-      className="fixed right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-6 sm:gap-8 md:gap-12"
+      /* Below 1000px the social rail is hidden, so a vertically-centred toggle
+         would float alone over the content. Dock it to the top-right instead,
+         and only centre it once the rail it belongs to is actually visible. */
+      className="fixed right-3 md:right-6 top-3 min-[1000px]:top-1/2 min-[1000px]:-translate-y-1/2 z-[70] flex flex-col items-center gap-6 md:gap-12"
     >
-      <ThemeToggle />
+      <div className="rounded-full bg-white/80 dark:bg-[#11111b]/80 backdrop-blur-sm shadow-sm min-[1000px]:bg-transparent min-[1000px]:dark:bg-transparent min-[1000px]:shadow-none">
+        <ThemeToggle />
+      </div>
 
       <div className="hidden min-[1000px]:flex flex-col gap-6 items-center">
         <div className="flex flex-col gap-6 items-center">

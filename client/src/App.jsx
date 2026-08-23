@@ -80,7 +80,10 @@ function App() {
       <NavigationSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
       <RightSidebar />
 
-      <main id="main-content" role="main" className="flex-1 relative flex flex-col pt-4 pb-8 px-4 md:px-0 lg:px-8 z-10">
+      {/* pt-16 on mobile keeps the fixed hamburger and theme toggle clear of
+          the profile card; px-2 avoids stacking a third padding layer on
+          narrow screens (main -> card -> section each used to add px-4). */}
+      <main id="main-content" role="main" className="flex-1 relative flex flex-col pt-16 sm:pt-4 pb-8 px-2 sm:px-4 md:px-0 lg:px-8 z-10">
         <div className="w-full flex flex-col items-center">
           <div className="flex-shrink-0 w-full max-w-[280px] sm:max-w-[300px] md:max-w-[320px] mb-4 sm:mb-6">
             <ProfileHeader setActiveTab={setActiveTab} />
@@ -96,7 +99,7 @@ function App() {
                 transition={{ duration: 0.4, ease: 'easeOut' }}
                 className="bg-white dark:bg-surface-100 rounded-xl sm:rounded-2xl md:rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] border border-gray-100 dark:border-gray-800 flex flex-col min-h-[400px] sm:min-h-[480px]"
               >
-                <div className="flex-1 px-4 sm:px-6 md:px-10 py-6 sm:py-8 md:py-10">
+                <div className="flex-1 px-3 sm:px-6 md:px-10 py-6 sm:py-8 md:py-10">
                   {renderContent()}
                 </div>
               </motion.div>

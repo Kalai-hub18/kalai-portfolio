@@ -62,7 +62,7 @@ const Hero = ({ setActiveTab }) => {
         and bookmark managers, working across React frontends, Node/Express APIs, and MySQL/MongoDB databases.
       </p>
 
-      <div className="flex justify-center gap-10 mb-10">
+      <div className="flex flex-wrap justify-center gap-x-6 gap-y-4 sm:gap-10 mb-10">
         {stats.map((stat, i) => (
           <motion.div
             key={stat.label}
@@ -72,7 +72,7 @@ const Hero = ({ setActiveTab }) => {
             className="text-center"
           >
             <div className="text-2xl font-black text-teal-500">{stat.value}</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest font-semibold">
+            <div className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide sm:tracking-widest font-semibold">
               {stat.label}
             </div>
           </motion.div>

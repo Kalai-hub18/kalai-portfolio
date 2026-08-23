@@ -147,7 +147,7 @@ const About = () => {
         <div className="max-w-4xl mx-auto mb-24">
           <div className="relative flex justify-center mb-20 md:mb-28">
             <div className="relative z-10">
-              <h3 className="text-2xl md:text-4xl font-bold text-gray-900 px-10 py-3 whitespace-nowrap">
+              <h3 className="text-xl sm:text-2xl md:text-4xl font-bold text-gray-900 px-4 sm:px-10 py-3 text-center whitespace-normal sm:whitespace-nowrap">
                 Education & Experience
               </h3>
               <div
